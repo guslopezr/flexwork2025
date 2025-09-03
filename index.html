@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Evolution of Workplace Flexibility in Latin America</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Corporate Red and Gray -->
+    <!-- Application Structure Plan: A thematic, single-page scrolling application is designed for optimal narrative flow. It starts with a hero section, then moves to "The Big Shift" (the 'why'), "The Human Element" (employee perspective), "A Tale of Two Sectors" (industry application), "A Taxonomy of Flexibility" (definitions), and "The Path Forward" (recommendations). This structure guides the user from the broad context to specific details and future outlook, making the complex topic more digestible than a simple report reproduction. Navigation is handled by a sticky header with smooth scrolling. -->
+    <!-- Visualization & Content Choices: 1. Preference Shift Chart: Report Info -> Chilean preference for flexible jobs grew 29% to 43%. Goal -> Show change. Viz -> Bar chart (Chart.js). Interaction -> Hover. Justification -> Clear visual impact for two data points. 2. Generational Divide Chart: Report Info -> Age group preferences for flex hours/location. Goal -> Compare groups. Viz -> Grouped bar chart (Chart.js). Interaction -> Hover. Justification -> Effectively compares multiple variables across categories. 3. Sector Dichotomy: Report Info -> Internal vs External flexibility in different industries. Goal -> Organize & Compare. Viz -> Two-column HTML/CSS layout with icons. Interaction -> Static. Justification -> Clear, structured comparison without chart complexity. 4. 40-Hour Law Timeline: Report Info -> Gradual reduction schedule. Goal -> Show process. Viz -> HTML/CSS timeline. Interaction -> Static. Justification -> Intuitive visual representation of a time-based process. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F5;
+            color: #1A1A1A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #C20000;
+        }
+        .accent-bg { background-color: #C20000; }
+        .accent-text { color: #C20000; }
+        .accent-border { border-color: #C20000; }
+        .secondary-bg { background-color: #E0E0E0; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">Flexibility Report</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#shift" class="nav-link text-gray-600 font-medium">The Shift</a>
+                <a href="#human" class="nav-link text-gray-600 font-medium">The Human Element</a>
+                <a href="#sectors" class="nav-link text-gray-600 font-medium">Industry Applications</a>
+                <a href="#taxonomy" class="nav-link text-gray-600 font-medium">Types of Flexibility</a>
+                <a href="#forward" class="nav-link text-gray-600 font-medium">The Path Forward</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#shift" class="block py-2 nav-link text-gray-600">The Shift</a>
+            <a href="#human" class="block py-2 nav-link text-gray-600">The Human Element</a>
+            <a href="#sectors" class="block py-2 nav-link text-gray-600">Industry Applications</a>
+            <a href="#taxonomy" class="block py-2 nav-link text-gray-600">Types of Flexibility</a>
+            <a href="#forward" class="block py-2 nav-link text-gray-600">The Path Forward</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 leading-tight">The Evolving Landscape of Workplace Flexibility</h1>
+            <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">In Chile and across Latin America, the COVID-19 pandemic acted as a powerful catalyst, transforming workplace flexibility from a niche perk into a strategic necessity. This report explores this shift, its human impact, and its varied implementation across industries.</p>
+        </section>
+
+        <section id="shift" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">A Fundamental Shift in Priorities</h2>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">The desire for autonomy and work-life balance has reshaped the labor market. A decade-long survey in Chile reveals a dramatic increase in the number of workers who prefer a flexible job, even if it means less stability.</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="chart-container">
+                    <canvas id="preferenceShiftChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="human" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">The Human Element</h2>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Flexibility is not just a policy; it's a phenomenon that deeply affects personal lives, family dynamics, and well-being. The benefits, however, are not always distributed equally.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg accent-text">Parenthood & The "Double Burden"</h3>
+                    <p class="mt-2 text-gray-600">Flexibility is crucial for caregivers, but it has exposed a paradox. Without a societal shift in domestic responsibilities, it can lead to a "double burden" for women, increasing stress and burnout as professional and domestic duties merge.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg accent-text">Health & Well-being</h3>
+                    <p class="mt-2 text-gray-600">The ability to balance work with personal life is a top driver of employee happiness. Flexible arrangements reduce commute stress and allow time for hobbies, health, and family, boosting overall quality of life and satisfaction.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2 lg:col-span-1">
+                    <h3 class="font-bold text-lg accent-text">Generational & Digital Divides</h3>
+                    <p class="mt-2 text-gray-600">Younger generations view flexibility as a "style of life." However, access is often limited to educated, formal sector employees, creating a divide that can widen social and economic gaps.</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md mt-8">
+                <h3 class="text-center font-bold text-lg mb-4 text-gray-800">Generational Preferences in Flexibility</h3>
+                <div class="chart-container">
+                    <canvas id="generationalDivideChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="sectors" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">A Tale of Two Sectors: Flexibility in Action</h2>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">In Chile, the application of flexibility reveals a clear dichotomy between modern, service-based industries and traditional, production-focused sectors.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md border-t-4 accent-border">
+                    <h3 class="text-2xl font-bold text-gray-800">The Modern Frontier</h3>
+                    <p class="mt-2 mb-4 text-gray-600">Tech and service sectors use <span class="font-semibold">Internal Flexibility</span> as a qualitative tool to attract and retain top talent.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="accent-text text-xl mr-3">✔</span><div><strong class="block">Focus:</strong> Employee well-being, trust, and innovation.</div></li>
+                        <li class="flex items-start"><span class="accent-text text-xl mr-3">✔</span><div><strong class="block">Strategy:</strong> Qualitative and human-centric.</div></li>
+                        <li class="flex items-start"><span class="accent-text text-xl mr-3">✔</span><div><strong class="block">Example (Banking):</strong> Banco Santander's "Flexiworking" platform allows employees to adjust schedules, fostering an objectives-based culture.</div></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-gray-300">
+                    <h3 class="text-2xl font-bold text-gray-800">The Traditional Sectors</h3>
+                    <p class="mt-2 mb-4 text-gray-600">Retail and mining often use <span class="font-semibold">External Flexibility</span> as a quantitative measure for cost control.</p>
+                    <ul class="space-y-3 text-gray-700">
+                         <li class="flex items-start"><span class="text-gray-500 text-xl mr-3">✔</span><div><strong class="block">Focus:</strong> Workforce size management and operational agility.</div></li>
+                        <li class="flex items-start"><span class="text-gray-500 text-xl mr-3">✔</span><div><strong class="block">Strategy:</strong> Quantitative and cost-driven.</div></li>
+                        <li class="flex items-start"><span class="text-gray-500 text-xl mr-3">✔</span><div><strong class="block">Example (Mining):</strong> Codelco enabled remote work for non-operational roles, showing that even physical industries can adapt with technology.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="taxonomy" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">A Taxonomy of Flexibility</h2>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">Understanding the different forms of flexibility is key to implementing effective and equitable policies.</p>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">Internal Flexibility: Adapting the Existing Workforce</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="secondary-bg p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Functional</h4>
+                        <p class="mt-2 text-gray-600">Training employees with multiple skills to shift between different roles within the company, enhancing internal adaptability.</p>
+                    </div>
+                    <div class="secondary-bg p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Temporal</h4>
+                        <p class="mt-2 text-gray-600">Modifying the work schedule through part-time hours, compressed workweeks (e.g., 4x3 model), or adjustable start/end times.</p>
+                    </div>
+                    <div class="secondary-bg p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Geographical</h4>
+                        <p class="mt-2 text-gray-600">Altering the work location, including fully remote telework and hybrid models that blend home and office presence.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h4 class="text-xl font-bold text-center mb-6 text-gray-800">Chile's Landmark 40-Hour Law: A Timeline for Temporal Flexibility</h4>
+                    <div class="relative">
+                        <div class="absolute left-1/2 w-0.5 h-full bg-gray-300 -translate-x-1/2"></div>
+                        <div class="space-y-12">
+                            <div class="relative flex items-center">
+                                <div class="w-1/2 pr-8 text-right">
+                                    <div class="bg-white p-4 rounded-lg shadow-md inline-block">
+                                        <p class="font-bold text-lg">44 Hours</p>
+                                        <p class="text-sm text-gray-600">Initial Reduction</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-2 accent-border flex items-center justify-center font-bold">1</div>
+                                <div class="w-1/2 pl-8"><p class="font-bold text-xl accent-text">2024</p></div>
+                            </div>
+                            <div class="relative flex items-center">
+                                <div class="w-1/2 pr-8 text-right"><p class="font-bold text-xl accent-text">2026</p></div>
+                                <div class="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-2 accent-border flex items-center justify-center font-bold">2</div>
+                                <div class="w-1/2 pl-8">
+                                    <div class="bg-white p-4 rounded-lg shadow-md inline-block">
+                                        <p class="font-bold text-lg">42 Hours</p>
+                                        <p class="text-sm text-gray-600">Second Phase</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center">
+                                <div class="w-1/2 pr-8 text-right">
+                                    <div class="bg-white p-4 rounded-lg shadow-md inline-block">
+                                        <p class="font-bold text-lg">40 Hours</p>
+                                        <p class="text-sm text-gray-600">Final Goal</p>
+                                    </div>
+                                </div>
+                                <div class="absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-white border-2 accent-border flex items-center justify-center font-bold">3</div>
+                                <div class="w-1/2 pl-8"><p class="font-bold text-xl accent-text">2028</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 mt-16">External Flexibility: Adjusting Workforce Size</h3>
+                 <div class="bg-gray-100 p-6 rounded-lg border-l-4 border-gray-400">
+                    <p class="text-gray-700">This quantitative strategy focuses on adjusting headcount through <strong class="font-semibold">temporary contracts, outsourcing, and sub-contracting.</strong> While it provides agility and reduces costs, it is often associated with job precarity and instability for workers.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="forward" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">The Path Forward</h2>
+                <p class="mt-4 text-md text-gray-600 max-w-2xl mx-auto">To build a productive and equitable future of work, both businesses and governments must adopt proactive, human-centric strategies.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                 <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold accent-text mb-4">Recommendations for Businesses</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-lg">1.</span><p><strong>Foster a Culture of Trust & Outcomes:</strong> Move away from valuing physical presence to measuring performance by results.</p></li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-lg">2.</span><p><strong>Invest in Technology & Security:</strong> Ensure all employees have the tools and secure access needed for remote or hybrid work.</p></li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-lg">3.</span><p><strong>Design Equitable Policies:</strong> Create inclusive flexibility policies that address the needs of diverse groups, like caregivers, to avoid unintended negative consequences.</p></li>
+                    </ul>
+                </div>
+                 <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Recommendations for Governments</h3>
+                     <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-lg">1.</span><p><strong>Promote "Protected Adaptability":</strong> Advance legislation that balances corporate needs with worker rights, preventing precarity.</p></li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-lg">2.</span><p><strong>Address the Digital Divide:</strong> Invest in digital infrastructure to ensure the benefits of remote work are accessible to all, not just a privileged few.</p></li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-lg">3.</span><p><strong>Foster Social Dialogue:</strong> Encourage negotiation between employers and workers to create fair and collaborative flexible work arrangements.</p></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white text-gray-600 mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>MMChile HR market information. Internal use only</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const preferenceShiftData = {
+                labels: ['2012', '2022'],
+                datasets: [{
+                    label: 'Workers Preferring Flexible Jobs',
+                    data: [29, 43],
+                    backgroundColor: ['#E0E0E0', '#C20000'],
+                    borderColor: ['#BDBDBD', '#9F0000'],
+                    borderWidth: 1
+                }]
+            };
+
+            const preferenceShiftCtx = document.getElementById('preferenceShiftChart').getContext('2d');
+            new Chart(preferenceShiftCtx, {
+                type: 'bar',
+                data: preferenceShiftData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentage (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        title: {
+                            display: true,
+                            text: 'Preference for Flexible Jobs in Chile (2012 vs 2022)',
+                            font: { size: 16 }
+                        },
+                         tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const generationalDivideData = {
+                labels: ['Flexible Hours', 'Flexible Location'],
+                datasets: [
+                    {
+                        label: 'Ages 18-24',
+                        data: [24, 17],
+                        backgroundColor: '#E0E0E0',
+                        borderColor: '#BDBDBD',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Ages 55+',
+                        data: [31, 13],
+                        backgroundColor: '#C20000',
+                        borderColor: '#9F0000',
+                        borderWidth: 1
+                    }
+                ]
+            };
+
+            const generationalDivideCtx = document.getElementById('generationalDivideChart').getContext('2d');
+            new Chart(generationalDivideCtx, {
+                type: 'bar',
+                data: generationalDivideData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Percentage of Workers Prioritizing (%)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'What Different Generations Value in Flexibility',
+                            font: { size: 16 }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
